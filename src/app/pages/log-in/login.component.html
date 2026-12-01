@@ -50,21 +50,33 @@
 
         <!-- Password -->
         <div class="field">
-          <div class="field-label-row">
-            <label for="contrasena">Contraseña</label>
-            <a routerLink="/forgot-password" class="link-muted">¿Olvidaste tu contraseña?</a>
-          </div>
-          <input
-            id="contrasena"
-            type="password"
-            formControlName="pass1"
-            placeholder="••••••••"
-            [class.is-invalid]="pass1NoValido"
-            autocomplete="current-password">
-          @if (pass1NoValido) {
-            <span class="field-error">La contraseña es requerida</span>
-          }
-        </div>
+  <div class="field-label-row">
+    <label for="contrasena">Contraseña</label>
+    <a routerLink="/forgot-password" class="link-muted">¿Olvidaste tu contraseña?</a>
+  </div>
+
+  <div class="password-wrapper">
+    <input
+      id="contrasena"
+      [type]="showPassword ? 'text' : 'password'"
+      formControlName="pass1"
+      placeholder="••••••••"
+      [class.is-invalid]="pass1NoValido"
+      autocomplete="current-password">
+
+    <button
+      type="button"
+      class="toggle-password"
+      (click)="showPassword = !showPassword"
+      [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+      <i class="fas" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+    </button>
+  </div>
+
+  @if (pass1NoValido) {
+    <span class="field-error">La contraseña es requerida</span>
+  }
+</div>
 
         <!-- Recordarme -->
         <div class="field-check">

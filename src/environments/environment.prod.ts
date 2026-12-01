@@ -15,6 +15,8 @@ export const environment = {
 };
 
 export const firebaseConfig = {
+    production: false,
+
   apiKey: "AIzaSyCY8stzMT8SVuqJYp24v0mpmWppXkYewjM",
   authDomain: "lotteapp-d4cba.firebaseapp.com",
   projectId: "lotteapp-d4cba",

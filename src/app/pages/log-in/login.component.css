@@ -249,7 +249,8 @@
 }
 
 .field input[type="email"],
-.field input[type="password"] {
+.field input[type="password"],
+.field input[type="text"]  {
   width: 100%;
   padding: 12px 14px;
   font-size: 0.9375rem;
@@ -489,4 +490,53 @@
   white-space: nowrap;
 }
 
+}
+ /* ============================================
+   PASSWORD: botón mostrar/ocultar
+   ============================================ */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 44px; /* espacio para el botón */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.toggle-password:hover {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.toggle-password:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.toggle-password i {
+  font-size: 14px;
+  line-height: 1;
 }

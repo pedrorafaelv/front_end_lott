@@ -312,9 +312,9 @@ export class RaffleComponent implements OnInit, OnDestroy {
     .pipe(takeUntil(this.destroy$))
     .subscribe({
       next: (resp: any) => {
-        console.log('userlevel', resp.data.level);
+        // console.log('userlevel', resp.data.level);
         const lvl = resp.data.level;
-        console.log('lvl',lvl);
+        // console.log('lvl',lvl);
         this.userLevelConfig = {
           id: lvl.id,
           name: lvl.name,
@@ -345,7 +345,7 @@ export class RaffleComponent implements OnInit, OnDestroy {
         this.userStats = resp.stats;
       },
       error: (err) => {
-        console.error('Error al cargar nivel:', err);
+        // console.error('Error al cargar nivel:', err);
         // Fallback: nivel 1 (Novato) para no romper la UI
         const config = this.niveles.find(n => n.id === 1)!;
         this.userLevelConfig = config;
@@ -394,7 +394,7 @@ private cargarFichas(): void {
     .pipe(takeUntil(this.destroy$))
     .subscribe({
       next: (resp) => {
-        console.log(resp.data.groupfichas);
+        // console.log('resp.data.groupfichas cargar fichas',resp.data.groupfichas);
         this.grupofichas = resp.data.groupfichas;
 
         // 👇 preseleccionar el primero si existe
@@ -606,7 +606,7 @@ private fechaNoPasada(control: AbstractControl): ValidationErrors | null {
 // Reemplaza el método construirRuta original
 private construirCuerpo(): any {
   const v = this.forma_Raffle.getRawValue();
-  console.log('grupofichaSeleccionada', v.grupofichaSeleccionada)
+  // console.log('grupofichaSeleccionada', v.grupofichaSeleccionada)
   return {
     admin_retention_amount: v.admin_retention_amount,
     admin_retention_percent: v.admin_retention_percent,
@@ -682,7 +682,7 @@ guardar(): void {
 }
 
  duplicarUltimo(): void {
-  console.log('duplicarUltimo' );
+  // console.log('duplicarUltimo' );
   this.loadLastRaffle();  
  }
 

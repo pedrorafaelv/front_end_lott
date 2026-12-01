@@ -23,6 +23,8 @@ import { AdminWithdrawalsComponent } from './pages/admin-withdrawals/admin-withd
 import { RulesComponent } from './components/rules/rules.component';
 import { AdminDepositsComponent } from './components/admin-deposits/admin-deposits.component';
 import { TermConditionsComponent } from './components/term-conditions/term-conditions.component';
+import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
 
 export const routes: Routes = [
   { path: '',                      redirectTo: 'home', pathMatch: 'full' },
@@ -38,6 +40,8 @@ export const routes: Routes = [
   { path: 'account',               component: AccountComponent,             canActivate: [AuthGuard] },
   { path: 'admin/withdrawals',     component: AdminWithdrawalsComponent,    canActivate: [AuthGuard, AdminGuard] },
   { path: 'log-in',                component: LoginComponent },
+  { path: 'forgot-password',       component: ForgotPasswordComponent },
+  { path: 'reset-password',        component: ResetPasswordComponent },
   { path: 'log-out',               component: LogOutComponent,              canActivate: [AuthGuard] },
   { path: 'sign-up',               component: SignUpComponent },
   { path: 'email-confirmation',    component: EmailConfirmationComponent,   canActivate: [AuthGuard] },
@@ -58,5 +62,5 @@ export const routes: Routes = [
   //   loadComponent: () => import('./features/lobby/lobby.component').then(m => m.LobbyComponent),
   // },
 
-  { path: '**',                    redirectTo: 'home' },
+  { path: '**',                    redirectTo: 'dashboard' },
 ];

@@ -28,6 +28,8 @@ export class LoginComponent implements OnInit {
   cargando = false;
   errorMessage = '';
   forma!: FormGroup;
+  showPassword: boolean = false;
+
 
   constructor(
     private fb: FormBuilder,

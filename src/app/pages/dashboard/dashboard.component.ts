@@ -21,6 +21,7 @@ import {
 } from '../../interfaces/account.interface';
 // import{getAvailablesRafflesResponse} from '../../interfaces/get-availables-raffles-response';
 import{RaffleItem} from '../../models/raffle.model';
+import { environment } from '../../../environments/environment';
 
 
 @Component({
@@ -49,7 +50,7 @@ withdrawalRequests: WithdrawalRequest[] = [];
 currencies: Currency[] = [];
 selectedCurrency: string = 'USD';
 loading = false;
-currency_id = 2;
+currency_id = environment.defaultCurrency;
 totalDebits = 0;
 totalCredits = 0;
 availableAmount = 0;
@@ -108,9 +109,9 @@ ngOnInit(): void {
       // Suscribirse a los sorteos próximos
   this.RaffleService.getSorteosProximos(this.userId).subscribe({
     next: (raffles) => {
-      console.log('Sorteos próximos recibidos:', raffles.data?.['next_raffles']);
+      // console.log('Sorteos próximos recibidos:', raffles.data?.['next_raffles']);
           this.nextRaffles = raffles.data?.next_raffles;
-          console.log('nextRaffles', this.nextRaffles);
+          // console.log('nextRaffles', this.nextRaffles);
           this.pickNextSorteo();
     },
     error: (error) => {
@@ -146,7 +147,7 @@ ngOnInit(): void {
     this.userService.LoadUserData(this.userId).subscribe({
       next: (user) => {
         this.user = user.data.user;
-        console.log('user', this.user);
+        // console.log('user', this.user);
       },
       error: (error) => {
         console.error('Error al cargar usuario:', error);
@@ -258,7 +259,7 @@ loadOnlineUsers(): void {
         .pipe(takeUntil(this.destroy$))
         .subscribe({
           next: (resp) => {
-              console.log ('loadOnlineUsers', resp);
+              // console.log ('loadOnlineUsers', resp);
                 this.onlineCount     = resp.data?.count ?? 0;
                 this.usersOnLine = resp.data?.users ?? [];
             },
@@ -269,7 +270,7 @@ loadOnlineUsers(): void {
   getAvailablesRaffles(){
     this.RaffleService.getAvailablesRaffles(this.userId).subscribe({
       next:(resp)=>{
-        console.log('availableRaffles = ',resp);
+        // console.log('availableRaffles = ',resp);
         this.publicRaffles = resp.data?.['public_raffles'];
         this.futureRaffles = resp.data?.futures_raffles;
         this.userRaffles = resp.data?.user_raffles;
