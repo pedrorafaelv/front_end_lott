@@ -34,3 +34,27 @@ export enum RafflePrivacy {
   Public  = 0,
   Private = 1,
 }
+ export type RaffleStatus =
+  | 'draft'
+  | 'scheduled'
+  | 'active'
+  | 'closing'
+  | 'finished'
+  | 'cancelled';
+
+export interface Raffle {
+  id: number;
+  name: string | null;
+  description: string | null;
+  status: RaffleStatus;
+  user_id: number;
+  group_id: number | null;
+  total_amount: number;
+  card_amount: number;
+  currency_id: number | null;
+  privacy: number;
+  start_date: string | null;
+  end_date: string | null;
+  scheduled_date: string | null;
+  time_zone: string | null;
+}

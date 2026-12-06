@@ -1,0 +1,45 @@
+<h2 mat-dialog-title>Invitar al evento "{{ data.event.name }}"</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Buscar usuario (nombre o email)</mat-label>
+    <input matInput [formControl]="searchCtrl" />
+    <mat-spinner *ngIf="searching()" matSuffix diameter="18"></mat-spinner>
+  </mat-form-field>
+
+  <div *ngIf="results().length > 0" class="results">
+    <button
+      *ngFor="let u of results()"
+      type="button"
+      mat-stroked-button
+      class="result-btn"
+      (click)="add(u)"
+    >
+      {{ u.name }} <small *ngIf="u.email">({{ u.email }})</small>
+    </button>
+  </div>
+
+  <div class="chips" *ngIf="selected().length > 0">
+    <mat-chip-set>
+      <mat-chip *ngFor="let u of selected()" (removed)="remove(u)">
+        {{ u.name }}
+        <button matChipRemove type="button">×</button>
+      </mat-chip>
+    </mat-chip-set>
+  </div>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Mensaje (opcional)</mat-label>
+    <textarea matInput [formControl]="messageCtrl" maxlength="1000"></textarea>
+  </mat-form-field>
+
+  <p *ngIf="error()" class="error">{{ error() }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="close()">Cancelar</button>
+  <button mat-flat-button color="primary" type="button" [disabled]="saving()" (click)="submit()">
+    <mat-spinner *ngIf="saving()" diameter="18"></mat-spinner>
+    <span *ngIf="!saving()">Invitar</span>
+  </button>
+</mat-dialog-actions>

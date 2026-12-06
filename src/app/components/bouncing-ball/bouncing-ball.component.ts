@@ -100,7 +100,7 @@ export class BouncingBallComponent implements AfterViewInit, OnDestroy, OnChange
 
     ngOnChanges(changes: SimpleChanges): void {
         if (changes['imagenActual'] && !changes['imagenActual'].firstChange) {
-            console.log('🔄 BouncingBall: Nueva imagen →', this.imagenActual);
+            // console.log('🔄 BouncingBall: Nueva imagen →', this.imagenActual);
 
             if (this.imagenActual) {
                 this.cargarImagen(this.imagenActual);
@@ -154,13 +154,13 @@ export class BouncingBallComponent implements AfterViewInit, OnDestroy, OnChange
     // ============================================================
 
     private cargarImagen(url: string): void {
-        console.log('📥 Cargando imagen:', url);
+        // console.log('📥 Cargando imagen:', url);
 
         const img = new Image();
         img.crossOrigin = 'anonymous';
 
         img.onload = () => {
-            console.log('✅ Imagen cargada:', url, '→', img.width, 'x', img.height);
+            // console.log('✅ Imagen cargada:', url, '→', img.width, 'x', img.height);
             this.loadedImage = img;
             this.imageReady = true;
             this.reiniciarAnimacion();
@@ -180,7 +180,7 @@ export class BouncingBallComponent implements AfterViewInit, OnDestroy, OnChange
     // ============================================================
 
     private reiniciarAnimacion(): void {
-        console.log('🔄 reiniciarAnimacion - phase antes:', this.phase);
+       // console.log('🔄 reiniciarAnimacion - phase antes:', this.phase);
 
         // Resetear completamente el estado
         this.phase = 'idle';
@@ -193,14 +193,14 @@ export class BouncingBallComponent implements AfterViewInit, OnDestroy, OnChange
         // Lanzar
         this.launchBall();
 
-        console.log('🔄 reiniciarAnimacion - phase después:', this.phase);
+        //console.log('🔄 reiniciarAnimacion - phase después:', this.phase);
     }
 
     launchBall(): void {
-        console.log('🎯 launchBall - phase antes:', this.phase);
+        //console.log('🎯 launchBall - phase antes:', this.phase);
 
         if (this.phase !== 'idle' && this.phase !== 'gone') {
-            console.warn('⚠️ launchBall BLOQUEADO - phase es:', this.phase);
+          //  console.warn('⚠️ launchBall BLOQUEADO - phase es:', this.phase);
             return;
         }
 
@@ -218,7 +218,7 @@ export class BouncingBallComponent implements AfterViewInit, OnDestroy, OnChange
         this.ball.opacity = 1;
 
         this.phase = 'rolling';
-        console.log('✅ launchBall - phase después:', this.phase);
+        //console.log('✅ launchBall - phase después:', this.phase);
     }
 
     // ============================================================
@@ -404,7 +404,7 @@ export class BouncingBallComponent implements AfterViewInit, OnDestroy, OnChange
             if (ball.opacity <= 0) {
                 ball.opacity = 0;
                 this.phase = 'gone';
-                console.log('✅ Llegó a fase gone');
+               // console.log('✅ Llegó a fase gone');
             }
         }
 

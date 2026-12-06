@@ -1,0 +1,9 @@
+.form-container { max-width:720px; margin:0 auto; padding:24px; }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+form { display:flex; flex-direction:column; gap:16px; }
+.dates-row { display:flex; gap:16px; }
+.dates-row mat-form-field { flex:1; }
+.privacy-group { display:flex; gap:16px; margin:8px 0; }
+.actions { display:flex; justify-content:flex-end; }
+.loading { text-align:center; padding:40px; }
+.error { color:#e74c3c; }

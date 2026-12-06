@@ -76,7 +76,7 @@ public p: any[] = [];
       this.CartService.addNewProduct(this.UserId,this.RaffleId, card_id, 1);
        this.RaffleService.putCard(this.RaffleId, card_id, this.UserId)
        .subscribe((resp: any) => {
-          console.log('raffleServicePutCard',resp);
+        //  console.log('raffleServicePutCard',resp);
           Swal.fire({
             icon: 'success',
             title:'Éxito',

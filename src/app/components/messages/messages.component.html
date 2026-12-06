@@ -1,0 +1,114 @@
+<div class="messaging-container">
+  <div class="conversations-panel">
+    <div class="conversations-header">
+      <h2>Mensajes</h2>
+    </div>
+
+    <div *ngIf="loadingConversations()" class="loading">
+      <mat-spinner diameter="32"></mat-spinner>
+    </div>
+
+    <div class="conversations-list">
+      <div
+        *ngFor="let c of conversations()"
+        class="conversation-item"
+        [class.active]="active()?.id === c.id"
+        (click)="select(c)"
+      >
+        <div class="conversation-info">
+          <div class="conversation-name">{{ c.other_user?.name || 'Usuario' }}</div>
+          <div class="conversation-preview">Ver conversación</div>
+        </div>
+        <div class="conversation-meta">
+          <div class="conversation-time" *ngIf="c.last_message_at">
+            {{ c.last_message_at | date:'shortTime' }}
+          </div>
+        </div>
+      </div>
+      <p *ngIf="!loadingConversations() && conversations().length === 0" class="empty">
+        No tienes conversaciones.
+      </p>
+    </div>
+  </div>
+
+  <div class="messages-panel" *ngIf="active() as conv; else emptyState">
+    <div class="messages-header">
+      <div class="current-contact">
+        <div class="contact-info">
+          <div class="contact-name">{{ conv.other_user?.name || 'Usuario' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="messages-container" #messagesContainer>
+      <div *ngIf="loadingMessages()" class="loading">
+        <mat-spinner diameter="32"></mat-spinner>
+      </div>
+
+      <ng-container *ngFor="let m of messages()">
+        <!-- Mensajes del sistema / eventos -->
+        <div *ngIf="isSystem(m)" class="system-message" [attr.data-type]="m.type">
+          <mat-icon *ngIf="m.type === 'event_invitation'">mail</mat-icon>
+          <mat-icon *ngIf="m.type === 'event_announcement'">campaign</mat-icon>
+          <mat-icon *ngIf="m.type === 'system'">info</mat-icon>
+          <div class="system-body">
+            <p>{{ m.body }}</p>
+            <a
+              *ngIf="m.meta?.['event_id']"
+              mat-stroked-button
+              [routerLink]="['/events', m.meta?.['event_id']]"
+            >
+              Ver evento
+            </a>
+            <a
+              *ngIf="m.meta?.['code'] && m.type === 'event_invitation'"
+              mat-stroked-button
+              [routerLink]="['/invitations', m.meta?.['code']]"
+            >
+              Ver invitación
+            </a>
+          </div>
+        </div>
+
+        <!-- Mensajes normales -->
+        <div
+          *ngIf="!isSystem(m)"
+          class="message"
+          [class.sent]="isMine(m)"
+          [class.received]="!isMine(m)"
+        >
+          <div class="message-content">
+            <p>{{ m.body }}</p>
+            <span class="message-time">{{ timeOf(m.created_at) }}</span>
+          </div>
+        </div>
+      </ng-container>
+
+      <p *ngIf="!loadingMessages() && messages().length === 0" class="empty-thread">
+        Aún no hay mensajes.
+      </p>
+    </div>
+
+    <div class="message-input-container">
+      <textarea
+        class="message-input"
+        placeholder="Escribe un mensaje..."
+        [(ngModel)]="newMessage"
+        (keydown.enter)="send(); $event.preventDefault()"
+      ></textarea>
+      <button mat-icon-button class="send-btn" (click)="send()">
+        <mat-icon>send</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-conversation">
+      <div class="empty-state">
+        <mat-icon>chat</mat-icon>
+        <h3>Selecciona una conversación</h3>
+        <p>Elige una conversación existente para comenzar a chatear.</p>
+      </div>
+    </div>
+  </ng-template>
+</div>

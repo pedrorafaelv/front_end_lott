@@ -200,6 +200,8 @@ exchangeFirebaseToken(): Observable<any> {
         localStorage.setItem('sanctum_token', resp.token);
         localStorage.setItem('user_id', resp.user.id);       // 👈 id interno de tu BD
         localStorage.setItem('is_admin', String(resp.user.is_admin));  
+        localStorage.setItem('can_create_events', String(resp.user.can_create_events ?? false));
+        this._canCreateEvents.set(resp.user.can_create_events === true);
 
         this.currentUserId$.next(resp.user.id);               // 👈 lo exponemos reactivamente
          this._isAdmin.set(resp.user.is_admin === true);                 
@@ -222,12 +224,14 @@ getSanctumToken(): string {
  */
 
 logoutAll(): void {
-    ['token', 'expira', 'localId', 'sanctum_token', 'user_id', 'is_admin', 'refresh_token']
+    ['token', 'expira', 'localId', 'sanctum_token', 'user_id', 'is_admin', 'refresh_token', 'can_create_events']
       .forEach(k => localStorage.removeItem(k));
 
     this.currentUserId$.next(null);
     this._isAdmin.set(false);            // 👈 resetear signal
     this._isAuthenticated.set(false);    // 👈 resetear signal
+    this._canCreateEvents.set(false);
+
   }
 // private currentUserId$ = new BehaviorSubject<number | null>(
 //   Number(localStorage.getItem('user_id')) || null
@@ -282,5 +286,11 @@ iniciarSesionConIdToken(idToken: string, localId: string) {
     })
   );
 }
+
+ private _canCreateEvents = signal<boolean>(
+  localStorage.getItem('can_create_events') === 'true',
+);
+
+readonly canCreateEvents = this._canCreateEvents.asReadonly();
 
 }

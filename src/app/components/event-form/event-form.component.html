@@ -1,0 +1,62 @@
+<div class="form-container">
+  <header>
+    <h1>{{ isEdit ? 'Editar evento' : 'Crear evento' }}</h1>
+    <a mat-stroked-button routerLink="/events">Volver</a>
+  </header>
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="name" maxlength="100" />
+      <mat-error *ngIf="form.get('name')?.hasError('required')">
+        Requerido
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Descripción</mat-label>
+      <textarea matInput formControlName="description" maxlength="255"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Zona horaria</mat-label>
+      <mat-select formControlName="time_zone">
+        <mat-option *ngFor="let tz of timezones" [value]="tz">{{ tz }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="dates-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Inicio</mat-label>
+        <input matInput [matDatepicker]="pickStart" formControlName="start_date" />
+        <mat-datepicker-toggle matSuffix [for]="pickStart"></mat-datepicker-toggle>
+        <mat-datepicker #pickStart></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fin</mat-label>
+        <input matInput [matDatepicker]="pickEnd" formControlName="end_date" />
+        <mat-datepicker-toggle matSuffix [for]="pickEnd"></mat-datepicker-toggle>
+        <mat-datepicker #pickEnd></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <mat-radio-group formControlName="privacy" class="privacy-group">
+      <mat-radio-button [value]="0">Público</mat-radio-button>
+      <mat-radio-button [value]="1">Privado</mat-radio-button>
+    </mat-radio-group>
+
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+    <div class="actions">
+      <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+        <mat-spinner *ngIf="saving" diameter="18"></mat-spinner>
+        <span *ngIf="!saving">{{ isEdit ? 'Guardar' : 'Crear evento' }}</span>
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,5 @@
+.full { width:100%; }
+.results { display:flex; flex-direction:column; gap:6px; margin:8px 0; max-height:180px; overflow:auto; }
+.result-btn { justify-content:flex-start; text-align:left; }
+.chips { margin:8px 0; }
+.error { color:#e74c3c; }

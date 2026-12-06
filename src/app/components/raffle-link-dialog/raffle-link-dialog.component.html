@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>Vincular sorteo al evento "{{ data.event.name }}"</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Buscar sorteo</mat-label>
+    <input matInput [formControl]="searchCtrl" />
+    <mat-spinner *ngIf="loading()" matSuffix diameter="18"></mat-spinner>
+  </mat-form-field>
+
+  <p *ngIf="error()" class="error">{{ error() }}</p>
+
+  <ul class="raffle-list">
+    <li *ngFor="let r of raffles()">
+      <div>
+        <strong>{{ r.name }}</strong>
+        <span>{{ r.start_date | date:'short' }}</span>
+      </div>
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        [disabled]="linking() === r.id"
+        (click)="link(r)"
+      >
+        <mat-spinner *ngIf="linking() === r.id" diameter="18"></mat-spinner>
+        <span *ngIf="linking() !== r.id">Vincular</span>
+      </button>
+    </li>
+    <li *ngIf="!loading() && raffles().length === 0" class="empty">
+      No hay sorteos elegibles.
+    </li>
+  </ul>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="close()">Cerrar</button>
+</mat-dialog-actions>

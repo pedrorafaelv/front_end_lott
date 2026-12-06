@@ -1,0 +1,52 @@
+<div class="invite-container">
+  <div *ngIf="loading()" class="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading() && error()" class="error-box">
+    <mat-icon>error_outline</mat-icon>
+    <p>{{ error() }}</p>
+    <a mat-stroked-button routerLink="/events">Ver eventos</a>
+  </div>
+
+  <div *ngIf="!loading() && invitation() as inv" class="card">
+    <h1>Invitación a evento</h1>
+    <p class="event-name">{{ inv.event_id ? 'Evento #' + inv.event_id : '' }}</p>
+
+    <div class="meta">
+      <p><strong>Invitado por:</strong> {{ inv.inviter?.name }}</p>
+      <p><strong>Para:</strong> {{ inv.invitee?.name }}</p>
+      <p *ngIf="inv.message"><strong>Mensaje:</strong> {{ inv.message }}</p>
+      <p><strong>Estado:</strong> <span class="badge" [attr.data-status]="inv.status">{{ inv.status }}</span></p>
+      <p *ngIf="inv.expires_at"><strong>Expira:</strong> {{ inv.expires_at | date:'short' }}</p>
+    </div>
+
+    <div class="actions">
+      <button
+        mat-flat-button
+        color="primary"
+        *ngIf="canRespond()"
+        [disabled]="acting()"
+        (click)="accept()"
+      >
+        <mat-icon>check</mat-icon> Aceptar
+      </button>
+      <button
+        mat-stroked-button
+        color="warn"
+        *ngIf="canRespond()"
+        [disabled]="acting()"
+        (click)="reject()"
+      >
+        <mat-icon>close</mat-icon> Rechazar
+      </button>
+      <button
+        mat-stroked-button
+        *ngIf="inv.status === 'accepted'"
+        (click)="goToEvent()"
+      >
+        Ver evento
+      </button>
+    </div>
+  </div>
+</div>

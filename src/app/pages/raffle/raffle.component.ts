@@ -630,7 +630,7 @@ private construirCuerpo(): any {
     time_zone: v.time_zone,
     user_id: this.userId,
     group_id: v.grupo,
-    currency: this.currency,
+    currency_id: this.currency,
     groupficha_id: v.grupoficha ?? '',
   };
 }

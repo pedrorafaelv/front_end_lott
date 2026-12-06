@@ -1,0 +1,72 @@
+<div class="detail-container" *ngIf="!loading() && event() as e">
+  <header class="detail-header">
+    <div>
+      <h1>{{ e.name }}</h1>
+      <p class="host">Anfitrión: {{ e.host.name }} · {{ e.time_zone }}</p>
+    </div>
+    <div class="status-badge" [attr.data-status]="e.status">{{ e.status }}</div>
+  </header>
+
+  <section class="summary">
+    <div><strong>Inicio:</strong> {{ e.start_date | date:'medium' }}</div>
+    <div><strong>Fin:</strong> {{ e.end_date | date:'medium' }}</div>
+    <div><strong>Countdown:</strong> {{ countdown() }}</div>
+    <div><strong>Comisión:</strong> {{ e.commission_percent }}%</div>
+    <div><strong>Privacidad:</strong> {{ e.privacy === 0 ? 'Público' : 'Privado' }}</div>
+    <div *ngIf="e.cancelled_reason"><strong>Motivo cancelación:</strong> {{ e.cancelled_reason }}</div>
+  </section>
+
+  <div class="actions" *ngIf="e.can">
+    <button mat-flat-button color="primary" *ngIf="e.can.manage" (click)="openLinkRaffleDialog()">
+      <mat-icon>add_link</mat-icon> Vincular sorteo
+    </button>
+    <button mat-stroked-button *ngIf="e.can.manage" (click)="openInviteDialog()">
+      <mat-icon>person_add</mat-icon> Invitar
+    </button>
+    <a mat-stroked-button *ngIf="e.can.update" [routerLink]="['/events', e.id, 'edit']">
+      <mat-icon>edit</mat-icon> Editar
+    </a>
+    <button mat-stroked-button color="warn" *ngIf="e.can.close" (click)="closeEvent()">
+      <mat-icon>lock</mat-icon> Cerrar
+    </button>
+    <button mat-stroked-button color="warn" *ngIf="e.can.cancel" (click)="cancelEvent()">
+      <mat-icon>cancel</mat-icon> Cancelar
+    </button>
+  </div>
+
+  <mat-tab-group>
+    <mat-tab label="Sorteos ({{ e.raffles?.length ?? 0 }})">
+      <div class="tab-content">
+        <p *ngIf="!e.raffles || e.raffles.length === 0">Sin sorteos vinculados.</p>
+        <ul *ngIf="e.raffles && e.raffles.length > 0" class="raffles-list">
+          <li *ngFor="let r of e.raffles">
+            <strong>{{ r.name }}</strong>
+            <span class="raffle-status" [attr.data-status]="r.status">{{ r.status }}</span>
+            <span>{{ r.start_date | date:'short' }} — {{ r.end_date | date:'short' }}</span>
+          </li>
+        </ul>
+      </div>
+    </mat-tab>
+
+    <mat-tab *ngIf="e.can?.manage" label="Invitaciones ({{ e.invitations?.length ?? 0 }})">
+      <div class="tab-content">
+        <p *ngIf="!e.invitations || e.invitations.length === 0">Sin invitaciones.</p>
+        <table *ngIf="e.invitations && e.invitations.length > 0" class="inv-table">
+          <thead>
+            <tr><th>Invitado</th><th>Estado</th><th>Mensaje</th><th>Invitado el</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let inv of e.invitations">
+              <td>{{ inv.invitee.name }}</td>
+              <td><span class="status-badge" [attr.data-status]="inv.status">{{ inv.status }}</span></td>
+              <td>{{ inv.message || '—' }}</td>
+              <td>{{ inv.invited_at | date:'short' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>
+
+<div *ngIf="loading()" class="loading"><mat-spinner diameter="40"></mat-spinner></div>

@@ -1,0 +1,83 @@
+<div class="events-container">
+  <header class="events-header">
+    <h1>Eventos</h1>
+    <a
+      *ngIf="canCreate()"
+      mat-flat-button
+      color="primary"
+      routerLink="/events/new"
+    >
+      <mat-icon>add</mat-icon>
+      Crear evento
+    </a>
+  </header>
+
+  <div class="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>Estado</mat-label>
+      <mat-select
+        [ngModel]="filterStatus()"
+        (ngModelChange)="filterStatus.set($event); onFilterChange()"
+      >
+        <mat-option value="">Todos</mat-option>
+        <mat-option *ngFor="let s of statuses" [value]="s">{{ s }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Privacidad</mat-label>
+      <mat-select
+        [ngModel]="filterPrivacy()"
+        (ngModelChange)="filterPrivacy.set($event); onFilterChange()"
+      >
+        <mat-option value="">Todas</mat-option>
+        <mat-option value="0">Público</mat-option>
+        <mat-option value="1">Privado</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <label class="checkbox-mine">
+      <input
+        type="checkbox"
+        [ngModel]="filterMine()"
+        (ngModelChange)="filterMine.set($event); onFilterChange()"
+      />
+      Solo mis eventos
+    </label>
+  </div>
+
+  <div *ngIf="loading()" class="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading() && events().length === 0" class="empty">
+    <p>No hay eventos para mostrar.</p>
+  </div>
+
+  <div class="events-grid" *ngIf="!loading()">
+    <a
+      class="event-card"
+      *ngFor="let e of events()"
+      [routerLink]="['/events', e.id]"
+      [class.private]="e.privacy === 1"
+    >
+      <div class="status-badge" [attr.data-status]="e.status">{{ e.status }}</div>
+      <h3>{{ e.name }}</h3>
+      <p class="desc">{{ e.description || '—' }}</p>
+      <div class="meta">
+        <span><mat-icon>person</mat-icon>{{ e.host.name }}</span>
+        <span><mat-icon>event</mat-icon>{{ e.start_date | date:'short' }}</span>
+        <span><mat-icon>percent</mat-icon>{{ e.commission_percent }}%</span>
+      </div>
+    </a>
+  </div>
+
+  <mat-paginator
+    *ngIf="!loading() && total() > perPage"
+    [length]="total()"
+    [pageSize]="perPage"
+    [pageIndex]="page() - 1"
+    [hidePageSize]="true"
+    (page)="onPage($event)"
+  ></mat-paginator>
+</div>

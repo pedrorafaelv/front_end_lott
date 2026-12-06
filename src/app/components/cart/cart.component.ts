@@ -21,7 +21,7 @@ faMinus= faMinus;
 
   ngOnInit(): void {
     this.cartService.products.subscribe(val=>{
-      console.log("Cart", val);
+     // console.log("Cart", val);
       this.Cart =val;
       })
 
@@ -31,7 +31,7 @@ faMinus= faMinus;
       }))
       .subscribe(val =>{
       //  this.total_mount = val * this.Cart[0].mount;
-       console.log(val);
+       //console.log(val);
      
       })
 
